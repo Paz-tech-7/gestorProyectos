@@ -12,6 +12,6 @@
     void amosarProxecto (Proxecto oProxecto);
     void listarProxectos (Proxecto setProxectos[], int numProxectos);
 
-    bool eBisiesto(int ano);
+    bool esBisiesto(int ano);
 
 #endif // PROXECTO_H_INCLUDED
