@@ -1,0 +1,15 @@
+#ifndef PROXECTO_H_INCLUDED
+#define PROXECTO_H_INCLUDED
+
+    # include <cstring>
+        
+    # include "estrutura.h"
+
+    // Declaracións das funcións necesarias específicas para xestionar proxectos
+
+    // Funcionalidades proporcionadas
+    
+    void amosarProxecto (Proxecto oProxecto);
+    void listarProxectos (Proxecto setProxectos[], int numProxectos);
+
+#endif // PROXECTO_H_INCLUDED
