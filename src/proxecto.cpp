@@ -50,3 +50,18 @@ void listarProxectos (Proxecto setProxectos[], int numProxectos)  // Listar todo
         }
     }
 }
+
+/**
+ * @brief Comprueba si un año es Bisiesto o no
+ * 
+ * @param ano el entero del año a comprobar 
+ * @return true si el año es bisiesto
+ * @return false si el año recibido no es bisiesto
+ */
+bool esBisiesto(int ano) {
+    if(((ano % 4 == 0) && (ano % 100 != 0)) || ((ano % 4 == 0) && (ano % 100 == 0) && (ano % 400 == 0))){
+        return true;
+    } else {
+        return false;
+    }
+}
