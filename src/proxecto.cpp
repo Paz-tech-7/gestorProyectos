@@ -1,33 +1,38 @@
-# include <iostream>
-# include <cstring>
+#include <iostream>
+#include <cstring>
 
-# include "proxecto.h"
-# include "lectura.h"
+#include "proxecto.h"
+#include "lectura.h"
 
 using namespace std;
 
 /**
  * @brief amosar os datos asociados a un proxecto
  * @param oProxecto: variable de tipo proxecto que contén os datos que se queren amosar
-*/
-void amosarProxecto (Proxecto unProxecto)
+ */
+void amosarProxecto(Proxecto unProxecto)
 {
-    char meses [ ][12] = {"xaneiro", "febreiro", "marzo", "abril", "maio", "xunho", "xullo", "agosto", "setembro", "outubro", "novembro", "decembro"};      // Para visualizar os meses
+    char meses[][12] = {"xaneiro", "febreiro", "marzo", "abril", "maio", "xunho", "xullo", "agosto", "setembro", "outubro", "novembro", "decembro"}; // Para visualizar os meses
     cout << "\n\tCódigo: " << unProxecto.codigo;
     cout << "\n\tNome: " << unProxecto.nome;
     cout << "\n\tDescrición: " << unProxecto.descricion;
     cout << "\n\tEstado: ";
-    switch (unProxecto.estado) {
-        case PROGRESO: cout << "PROGRESO";
-                        break;
-        case COMPLETADO: cout << "COMPLETADO";
-                        break;
-        case SUSPENDIDO: cout << "SUSPENDIDO";
-                        break;
-        case ESPERA: cout << "ESPERA";
-                        break;
+    switch (unProxecto.estado)
+    {
+    case PROGRESO:
+        cout << "PROGRESO";
+        break;
+    case COMPLETADO:
+        cout << "COMPLETADO";
+        break;
+    case SUSPENDIDO:
+        cout << "SUSPENDIDO";
+        break;
+    case ESPERA:
+        cout << "ESPERA";
+        break;
     }
-    cout << "\n\tData de comezo: " << unProxecto.dataComezo.dia << " de " << meses [unProxecto.dataComezo.mes -1] << " de " << unProxecto.dataComezo.ano << endl;
+    cout << "\n\tData de comezo: " << unProxecto.dataComezo.dia << " de " << meses[unProxecto.dataComezo.mes - 1] << " de " << unProxecto.dataComezo.ano << endl;
     cout << "\n------------------------------------------------------\n";
 }
 
@@ -35,33 +40,162 @@ void amosarProxecto (Proxecto unProxecto)
  * @brief listar todos os proxectos existentes
  * @param setProxectos []: array que contén os proxectos existentes
  * @param numProxectos: número de proxectos
-*/
-void listarProxectos (Proxecto setProxectos[], int numProxectos)  // Listar todos os proxectos
+ */
+void listarProxectos(Proxecto setProxectos[], int numProxectos) // Listar todos os proxectos
 {
     int i;
-    if (numProxectos == 0) {
+    if (numProxectos == 0)
+    {
         cout << "\nNon existen proxectos que listar.\n";
     }
-    else {
+    else
+    {
         cout << "\nListando Proxectos...\n";
-        for (i = 0; i < numProxectos; i++) {
-            cout << "\nProxecto : " << i+1;
-            amosarProxecto (setProxectos[i]);
+        for (i = 0; i < numProxectos; i++)
+        {
+            cout << "\nProxecto : " << i + 1;
+            amosarProxecto(setProxectos[i]);
         }
     }
 }
 
 /**
  * @brief Comprueba si un año es Bisiesto o no
- * 
- * @param ano el entero del año a comprobar 
+ *
+ * @param ano el entero del año a comprobar
  * @return true si el año es bisiesto
  * @return false si el año recibido no es bisiesto
  */
-bool esBisiesto(int ano) {
-    if(((ano % 4 == 0) && (ano % 100 != 0)) || ((ano % 4 == 0) && (ano % 100 == 0) && (ano % 400 == 0))){
+bool esBisiesto(int ano)
+{
+    if (((ano % 4 == 0) && (ano % 100 != 0)) || ((ano % 4 == 0) && (ano % 100 == 0) && (ano % 400 == 0)))
+    {
         return true;
-    } else {
+    }
+    else
+    {
         return false;
     }
+}
+
+/**
+ * @brief Comprobar si una fecha de proyecto es valida
+ *
+ * @param dia dia en que se ha realizado un proyecto
+ * @param mes mes en que se ha realizado el proyecto
+ * @param ano año en que se ha realizado el proyecto
+ *
+ * @return true si la fecha es valida
+ * @return false si la fecha no es valida
+ */
+bool validarFecha(int dia, int mes, int ano)
+{
+    if (ano > 2026)
+        return false;
+    if (mes < 1 || mes > 12)
+        return false;
+
+    int dias[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    if (esBisiesto(ano) && mes == 2)
+    {
+        dias[2] = 29;
+    }
+
+    return (dia >= 1 && dia <= dias[mes]);
+}
+
+/**
+ * @brief Dar de alta un proyecto
+ *
+ * @param p el proyecto en cuestion
+ * @param numP
+ */
+
+void darAltaProyecto(Proxecto proyectos[], int &numP)
+{
+    if (numP < MAXPROXECTOS)
+    {
+        Proxecto p;
+        int posicion;
+        do
+        {
+            p.codigo = lerEnteiro("Ingresa un codigo");
+            posicion = verificarCodigo(proyectos, numP, p.codigo);
+            if (posicion != -1)
+            {
+                cout << "Codigo de proyecto ya existe" << endl
+                     << "Ingresa un nuevo codigo" << endl;
+            }
+        } while (posicion != -1);
+
+        lerCadea("Ingresa nombre proyecto: ", p.nome);
+        lerCadea("Ingresa la descripcion del proyecto: ", p.descricion);
+
+        int estado;
+
+        do
+        {
+            estado = lerEnteiro("Cual es el estado del proyecto (1. PROGRESO, 2. COMPLETADO, 3. SUSPENDIDO, 4. ESPERAR): ");
+        } while (estado < 1 || estado > 4);
+
+        switch (estado)
+        {
+        case 1:
+            p.estado = PROGRESO;
+            break;
+        case 2:
+            p.estado = COMPLETADO;
+            break;
+        case 3:
+            p.estado = SUSPENDIDO;
+            break;
+        case 4:
+            p.estado = ESPERA;
+            break;
+        }
+
+
+        bool fechaCorrecta;
+        do{
+            p.dataComezo.dia = lerEnteiro("Ingresa el dia en que comenzo el proyecto: ");
+            p.dataComezo.mes = lerEnteiro("Ingresa el mes en que comenzo el proyecto: ");
+            p.dataComezo.ano = lerEnteiro("Ingresa el año en que comenzo el proyecto: ");
+
+            fechaCorrecta = validarFecha(p.dataComezo.dia, p.dataComezo.mes, p.dataComezo.ano);
+
+            if(!fechaCorrecta) {
+                cout << " * Fecha incorrecta comprueba los datos (dia, mes y año)" <<endl;
+            }
+        } while (!fechaCorrecta);
+
+        proyectos[numP] = p;
+        numP++;
+
+        cout << "---Proyecto agregado correctamente---" << endl;
+    }
+    else
+    {
+        cout << "No se puede agregar el proyecto";
+    }
+}
+
+int verificarCodigo(Proxecto proyectos[], int numP, int codigo)
+{
+    int i = 0;
+    int posicion = -1;
+
+    while (i < numP && posicion == -1)
+    {
+        if (proyectos[i].codigo == codigo)
+        {
+            posicion = i;
+        }
+        else
+        {
+
+            i++;
+        }
+    }
+    return posicion;
 }

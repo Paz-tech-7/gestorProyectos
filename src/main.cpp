@@ -29,7 +29,8 @@ int main ()
         switch (opcion) {
             case 1: listarProxectos (setProxectos, numProxectos);
                     break;
-            case 2: cout << "\nImplementar a funcionalidade";
+            case 2: cout << "Agregando nuevo proyecto";
+                darAltaProyecto(setProxectos,numProxectos);
                     break;
             case 3: cout << "\nImplementar a funcionalidade";
                     break;
