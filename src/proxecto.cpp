@@ -116,16 +116,17 @@ void darAltaProyecto(Proxecto proyectos[], int &numP)
 {
     if (numP < MAXPROXECTOS)
     {
+        cout << "Agregando nuevo proyecto" << endl;
+
         Proxecto p;
         int posicion;
         do
         {
-            p.codigo = lerEnteiro("Ingresa un codigo");
+            p.codigo = lerEnteiro("Ingresa un codigo: ");
             posicion = verificarCodigo(proyectos, numP, p.codigo);
             if (posicion != -1)
             {
-                cout << "Codigo de proyecto ya existe" << endl
-                     << "Ingresa un nuevo codigo" << endl;
+                cout << "Codigo de proyecto ya existe... " << endl;
             }
         } while (posicion != -1);
 
@@ -165,14 +166,14 @@ void darAltaProyecto(Proxecto proyectos[], int &numP)
             fechaCorrecta = validarFecha(p.dataComezo.dia, p.dataComezo.mes, p.dataComezo.ano);
 
             if(!fechaCorrecta) {
-                cout << " * Fecha incorrecta comprueba los datos (dia, mes y año)" <<endl;
+                cout << " * Fecha incorrecta comprueba los datos (dia, mes y año)..." <<endl;
             }
         } while (!fechaCorrecta);
 
         proyectos[numP] = p;
         numP++;
 
-        cout << "---Proyecto agregado correctamente---" << endl;
+        cout << "\n---Proyecto agregado correctamente---" << endl;
     }
     else
     {
