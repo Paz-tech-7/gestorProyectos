@@ -1,0 +1,5 @@
+# ficheros objeto
+src/*.o
+
+# ejecutable
+bin/*.exe
