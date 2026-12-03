@@ -58,7 +58,7 @@ El código está modularizado separando binarios, código fuente y archivos de c
 │   ├── arquivo.cpp     # Implementación de lectura/escritura en el archivo binario
 │   ├── arquivo.h       # Prototipos para la gestión de ficheros
 │   ├── estrutura.h     # Definición de constantes, enumeraciones y estructuras (Proxecto, Data)
-│   ├── lectura.cpp     # Implementación de funciones auxiliares de entrada por teclado
+│   ├── lectura.cpp     # Implementación de funciones auxiliares de entrada por teclado y validación
 │   ├── lectura.h       # Prototipos de lectura segura de datos
 │   ├── main.cpp        # Punto de entrada y bucle principal del menú
 │   ├── proxecto.cpp    # Lógica de negocio (altas, bajas, búsquedas, modificaciones, listados)
@@ -67,3 +67,51 @@ El código está modularizado separando binarios, código fuente y archivos de c
 ├── makefile            # Automatización de compilación
 ├── proxectos.dat       # Base de datos binaria de proyectos
 └── README.md           # Documentación del proyecto
+```
+
+---
+
+## ⚙️ Compilación y Ejecución
+
+### Requisitos previos
+* Compilador de C++ (`g++` / MinGW) y utilidad `make`.
+* **Visual Studio Code** o terminal del sistema.
+
+### Compilación
+Desde la carpeta raíz del proyecto, ejecuta:
+
+```bash
+make
+```
+
+Para limpiar los archivos objeto y el ejecutable generado:
+
+```bash
+make clean
+```
+
+### Ejecución
+* **En Linux / macOS:**
+  ```bash
+  ./bin/executable
+  ```
+
+* **En Windows:**
+  ```bash
+  .\bin\executable.exe
+  ```
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+* **Lenguaje:** C++
+* **Automatización:** GNU Make (`makefile`)
+* **Entorno de desarrollo:** Visual Studio Code
+* **Control de versiones:** Git
+
+---
+
+## 👤 Autor
+
+* **Johan** — Estudiante de Grado en Ingeniería Informática (Universidade de Vigo - ESEI).
