@@ -180,6 +180,14 @@ void darAltaProyecto(Proxecto proyectos[], int &numP)
     }
 }
 
+/**
+ * @brief Busca el codigo del proyecto guardado en el array
+ * 
+ * @param proyectos el array que contiene los proyectos
+ * @param numP el numero de proyectos que hay dados de alta
+ * @param codigo codigo del proyecto que se quiere buscar
+ * @return int la posicion dentro del array en que se encuentra el proyecto
+ */
 int verificarCodigo(Proxecto proyectos[], int numP, int codigo)
 {
     int i = 0;
