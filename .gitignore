@@ -3,3 +3,6 @@ src/*.o
 
 # ejecutable
 bin/*.exe
+
+#ficheros biblioteca
+.vscode/*
