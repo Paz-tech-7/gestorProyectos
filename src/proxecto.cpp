@@ -156,17 +156,18 @@ void darAltaProyecto(Proxecto proyectos[], int &numP)
             break;
         }
 
-
         bool fechaCorrecta;
-        do{
+        do
+        {
             p.dataComezo.dia = lerEnteiro("Ingresa el dia en que comenzo el proyecto: ");
             p.dataComezo.mes = lerEnteiro("Ingresa el mes en que comenzo el proyecto: ");
             p.dataComezo.ano = lerEnteiro("Ingresa el año en que comenzo el proyecto: ");
 
             fechaCorrecta = validarFecha(p.dataComezo.dia, p.dataComezo.mes, p.dataComezo.ano);
 
-            if(!fechaCorrecta) {
-                cout << " * Fecha incorrecta comprueba los datos (dia, mes y año)..." <<endl;
+            if (!fechaCorrecta)
+            {
+                cout << " * Fecha incorrecta comprueba los datos (dia, mes y año)..." << endl;
             }
         } while (!fechaCorrecta);
 
@@ -183,11 +184,11 @@ void darAltaProyecto(Proxecto proyectos[], int &numP)
 
 /**
  * @brief Busca el codigo del proyecto guardado en el array
- * 
+ *
  * @param proyectos el array que contiene los proyectos
  * @param numP el numero de proyectos que hay dados de alta
  * @param codigo codigo del proyecto que se quiere buscar
- * @return int la posicion dentro del array en que se encuentra el proyecto
+ * @return int la posicion dentro del array en que se encuentra el proyecto (-1 en caso que no exista)
  */
 int verificarCodigo(Proxecto proyectos[], int numP, int codigo)
 {
@@ -207,4 +208,28 @@ int verificarCodigo(Proxecto proyectos[], int numP, int codigo)
         }
     }
     return posicion;
+}
+
+/**
+ * @brief Busca el codigo dentro del array y muestra por pantalla la informacion del proyecto
+ *
+ * @param proyectos array de proyectos
+ * @param numP numero total de proyectos
+ */
+void buscarPorCodigo(Proxecto proyectos[], int numP)
+{
+
+    cout << "Buscando por código" << endl;
+
+    int codigo = lerEnteiro("Codigo a buscar: ");
+    int posicion = verificarCodigo(proyectos, numP, codigo);
+
+    if (posicion != -1)
+    {
+        amosarProxecto(proyectos[posicion]);
+    }
+    else
+    {
+        cout << "No hay ningun proyecto asociado al codigo" << endl;
+    }
 }

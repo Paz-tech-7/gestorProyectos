@@ -12,9 +12,17 @@
     void amosarProxecto (Proxecto oProxecto);
     void listarProxectos (Proxecto setProxectos[], int numProxectos);
 
+    // Fechas
     bool esBisiesto(int ano);
     bool validarFecha(int dia, int mes, int ano);
-
-    void darAltaProyecto(Proxecto proyectos[], int& numP);
+    
+    // Auxiliares
     int verificarCodigo(Proxecto proyectos[],int numP, int codigo);
+    
+    // Alta proyecto
+    void darAltaProyecto(Proxecto proyectos[], int& numP);
+    
+    // Buscar por codigo
+    void buscarPorCodigo(Proxecto proyectos[], int numP);
+    
 #endif // PROXECTO_H_INCLUDED

@@ -33,7 +33,7 @@ int main ()
                     break;
             case 3: cout << "\nImplementar a funcionalidade";
                     break;
-            case 4:cout << "\nImplementar a funcionalidade";
+            case 4: buscarPorCodigo(setProxectos,numProxectos);
                     break;
             case 5: cout << "\nImplementar a funcionalidade";
                     break;
