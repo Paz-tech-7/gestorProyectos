@@ -18,11 +18,16 @@
     
     // Auxiliares
     int verificarCodigo(Proxecto proyectos[],int numP, int codigo);
-    
+    int verificarNombre(Proxecto proyectos[],int numP, char nombre[]);
+    void convertirCadena(char c []);
+
     // Alta proyecto
     void darAltaProyecto(Proxecto proyectos[], int& numP);
     
     // Buscar por codigo
     void buscarPorCodigo(Proxecto proyectos[], int numP);
+
+    //Buscar por nombre
+    void buscarPorNombre(Proxecto proyectos[], int numP);
     
 #endif // PROXECTO_H_INCLUDED

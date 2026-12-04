@@ -35,7 +35,7 @@ int main ()
                     break;
             case 4: buscarPorCodigo(setProxectos,numProxectos);
                     break;
-            case 5: cout << "\nImplementar a funcionalidade";
+            case 5: buscarPorNombre(setProxectos, numProxectos);
                     break;
             case 6: cout << "\nImplementar a funcionalidade";
                     break;

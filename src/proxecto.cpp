@@ -233,3 +233,73 @@ void buscarPorCodigo(Proxecto proyectos[], int numP)
         cout << "No hay ningun proyecto asociado al codigo" << endl;
     }
 }
+
+/**
+ * @brief Funcion que busca el nombre de un proyecto
+ *
+ * @param proyectos el array que contiene los proyectos
+ * @param numP el numero de proyectos que hay dados de alta
+ * @param nombre nombre del proyecto que se quiere buscar
+ * @return int la posicion dentro del array en que se encuentra el proyecto (-1 en caso que no exista)
+ */
+int verificarNombre(Proxecto proyectos[], int numP, char nombre[])
+{
+    int i = 0;
+    int posicion = -1;
+    convertirCadena(nombre);
+
+    while (i < numP && posicion == -1)
+    {
+        if (strcmp(proyectos[i].nome, nombre) == 0)
+        {
+            posicion = i;
+        }
+        else
+        {
+            i++;
+        }
+    }
+
+    return posicion;
+}
+
+/**
+ * @brief Busca por nombre el proyecto dentro del array y muestra por pantalla la informacion del proyecto
+ * 
+ * @param proyectos array de proyectos
+ * @param numP numero total de proyectos
+ */
+void buscarPorNombre(Proxecto proyectos[], int numP){
+    bool encontrado = false;
+
+    cout << "Buscando por nombre" <<endl;
+
+    char nombre[MAXNOME];
+    lerCadea("Nombre proyecto: ", nombre);
+
+    int pos = verificarNombre(proyectos, numP, nombre);
+
+    while (pos != -1 && !encontrado) {
+        amosarProxecto(proyectos[pos]);
+        encontrado = true;
+    }
+
+    if(!encontrado) {
+        cout << "No se encontro ningun proyecto con este nombre" <<endl;
+    }
+}
+/**
+ * @brief Funcion auxiliar que convierte los caracteres de una cadena a minuscula
+ * 
+ * @param c cadena que se va a convertir en minusculas
+ */
+void convertirCadena(char c[])
+{
+    if (c == nullptr)
+        return;
+
+    for (int i = 1; c[i] != '\0'; i++)
+    {
+        c[i] = tolower(c[i]);
+    }
+}
